@@ -11,16 +11,16 @@ const Employees = () => {
   const [selectedEmp, setSelectedEmp] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Optimized Filter and Sort Logic
+ 
   const processedEmployees = useMemo(() => {
-    // 1. Filter the data first
+    
     const filtered = employees.filter(emp => 
       (emp.name.toLowerCase().includes(query.toLowerCase()) || 
        emp.id.toLowerCase().includes(query.toLowerCase())) &&
       (deptFilter === 'All' || emp.department === deptFilter)
     );
 
-    // 2. Sort the filtered result (using spread to ensure a new array instance)
+    
     return [...filtered].sort((a, b) => {
       let comparison = 0;
       
@@ -30,7 +30,7 @@ const Employees = () => {
         comparison = a.id.localeCompare(b.id);
       }
 
-      // Reverse if descending
+     
       return sortBy.endsWith('desc') ? comparison * -1 : comparison;
     });
   }, [query, deptFilter, sortBy]);
@@ -42,7 +42,7 @@ const Employees = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      {/* Header & Controls Section */}
+     
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">Employee Directory</h1>
@@ -52,7 +52,7 @@ const Employees = () => {
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full xl:w-auto">
-          {/* Search */}
+         
           <div className="relative group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors" size={18} />
             <input 
@@ -64,7 +64,7 @@ const Employees = () => {
             />
           </div>
 
-          {/* Department Filter */}
+        
           <div className="relative">
             <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={18} />
             <select 
@@ -80,7 +80,7 @@ const Employees = () => {
             </select>
           </div>
 
-          {/* Sort Options */}
+          
           <div className="relative">
             <ArrowUpDown className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={18} />
             <select 
@@ -97,7 +97,7 @@ const Employees = () => {
         </div>
       </div>
 
-      {/* Grid Display */}
+    
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
         {processedEmployees.map((emp) => (
           <div key={emp.id} className="bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-100 dark:border-slate-800 p-6 hover:shadow-2xl transition-all duration-500 group">
