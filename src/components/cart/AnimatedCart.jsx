@@ -4,15 +4,6 @@ import CartItem from './CartItem';
 import OrderSummary from './OrderSummary';
 import EmptyCart from './EmptyCart';
 import { useCart } from '../../context/CartContext';
-
-/**
- * AnimatedCart Sidebar Component
- * Features:
- * - Fixed Header and Footer with scrollable item list
- * - Custom scrollbar for better UI
- * - Integrated navigation to Checkout page
- * - Prevents "undefined" errors for cart items
- */
 const AnimatedCart = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
   const { 
@@ -23,26 +14,22 @@ const AnimatedCart = ({ isOpen, onClose }) => {
   } = useCart() || {};
 
   const handleCheckout = () => {
-    onClose(); // Close the sidebar drawer
-    navigate('/checkout'); // Navigate to the checkout page
+    onClose(); 
+    navigate('/checkout'); 
   };
 
   return (
     <>
-      {/* Overlay - Background dimming */}
       <div 
         className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[150] transition-opacity duration-300 ${
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={onClose}
       />
-
-      {/* Sidebar Drawer */}
       <aside className={`fixed top-0 right-0 h-full w-full sm:w-[450px] bg-white dark:bg-slate-900 z-[200] shadow-2xl transition-transform duration-500 ease-in-out transform flex flex-col ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}>
         
-        {/* 1. FIXED HEADER */}
         <div className="p-6 flex items-center justify-between border-b border-gray-100 dark:border-slate-800 shrink-0">
           <div className="flex items-center gap-3">
             <button 
@@ -65,8 +52,6 @@ const AnimatedCart = ({ isOpen, onClose }) => {
             <FiX size={24} />
           </button>
         </div>
-
-        {/* 2. SCROLLABLE CONTENT AREA */}
         <div className="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
           {cartItems.length > 0 ? (
             <>
@@ -108,7 +93,6 @@ const AnimatedCart = ({ isOpen, onClose }) => {
                 ))}
               </div>
               
-              {/* Promo Code Input Section */}
               <div className="mt-8 p-4 bg-gray-50 dark:bg-slate-800/50 rounded-2xl border border-dashed border-gray-200 dark:border-slate-700">
                 <div className="flex gap-2">
                   <input 
@@ -123,12 +107,10 @@ const AnimatedCart = ({ isOpen, onClose }) => {
               </div>
             </>
           ) : (
-            /* Empty State Component */
+          
             <EmptyCart onClose={onClose} />
           )}
         </div>
-
-        {/* 3. FIXED FOOTER - Order Summary and Total */}
         {cartItems.length > 0 && (
           <div className="p-6 border-t border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0 shadow-[0_-10px_20px_rgba(0,0,0,0.03)]">
             <div className="space-y-2 mb-6">
@@ -155,8 +137,6 @@ const AnimatedCart = ({ isOpen, onClose }) => {
           </div>
         )}
       </aside>
-
-      {/* Custom Scrollbar CSS */}
       <style>{`
         .custom-scrollbar::-webkit-scrollbar {
           width: 5px;

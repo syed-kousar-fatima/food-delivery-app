@@ -3,7 +3,7 @@ import { FiMinus, FiPlus, FiTrash2 } from 'react-icons/fi';
 const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
   return (
     <div className="flex items-center gap-4 p-4 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800 transition-all">
-      {/* Food Image */}
+     
       <div className="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden">
         <img 
           src={item.image} 
@@ -12,14 +12,12 @@ const CartItem = ({ item, onUpdateQuantity, onRemove }) => {
         />
       </div>
 
-      {/* Details */}
       <div className="flex-1 min-w-0">
         <h4 className="font-bold text-gray-900 dark:text-white truncate">{item.name}</h4>
         <p className="text-sm text-gray-500 dark:text-slate-400 mb-2">{item.size || 'Standard'}</p>
         <p className="font-bold text-primary">USD {item.price.toFixed(2)}</p>
       </div>
 
-      {/* Controls */}
       <div className="flex flex-col items-end gap-3">
         <button 
           onClick={() => onRemove(item.id)}

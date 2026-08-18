@@ -16,7 +16,6 @@ const Skeleton = ({ variant = 'rectangle', width, height, className = '' }) => {
   );
 };
 
-// Example usage for a Restaurant Card Skeleton
 export const RestaurantSkeleton = () => (
   <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-4 border border-gray-100 dark:border-slate-800">
     <Skeleton variant="rectangle" className="h-48 mb-4" />

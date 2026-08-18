@@ -2,16 +2,10 @@ import React from 'react';
 import { FiMinus, FiPlus, FiTrash2, FiX, FiShoppingBag, FiArrowLeft, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-
-/**
- * Shopping Cart Page
- * Fixed: Navbar spacing (pt-24), Reduced font sizes, and Responsive 2-column layout.
- */
 const Cart = () => {
   const navigate = useNavigate();
   const { cartItems, updateQuantity, removeItem, subtotal } = useCart();
 
-  // Price Breakdown Calculations
   const deliveryFee = subtotal > 500 ? 0 : 40; 
   const taxes = Math.round(subtotal * 0.05);
   const totalAmount = subtotal + deliveryFee + taxes;
@@ -35,12 +29,9 @@ const Cart = () => {
   }
 
   return (
-    /* pt-24 ensures the content starts below your sticky navbar */
     <div className="pt-24 lg:pt-32 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in">
       
       <div className="flex flex-col lg:flex-row gap-8 items-start">
-        
-        {/* --- LEFT SIDE: ITEMS LIST (Main Content) --- */}
         <div className="flex-1 w-full space-y-6">
           <div className="flex justify-between items-center mb-2">
             <h1 className="text-xl font-black text-gray-900 dark:text-white font-display">My Cart</h1>
@@ -53,12 +44,11 @@ const Cart = () => {
             <div className="divide-y divide-gray-50 dark:divide-slate-800">
               {cartItems.map((item) => (
                 <div key={item.id} className="p-5 sm:p-6 flex items-center gap-4 sm:gap-6 group">
-                  {/* Food Image */}
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 border border-gray-100 dark:border-slate-800">
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                   </div>
 
-                  {/* Details */}
+                
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-start">
                       <h3 className="text-sm font-bold text-gray-900 dark:text-white truncate pr-4">{item.name}</h3>
@@ -73,8 +63,6 @@ const Cart = () => {
                     
                     <div className="flex justify-between items-center">
                       <p className="text-sm font-black text-primary">₹ {item.price}</p>
-                      
-                      {/* Quantity Controls */}
                       <div className="flex items-center gap-3 bg-gray-50 dark:bg-slate-800/50 rounded-lg p-1 border border-gray-100 dark:border-slate-700">
                         <button 
                           onClick={() => updateQuantity(item.id, -1)}
@@ -107,7 +95,6 @@ const Cart = () => {
           </button>
         </div>
 
-        {/* --- RIGHT SIDE: SUMMARY (Sticky on Desktop) --- */}
         <div className="w-full lg:w-[380px] lg:sticky lg:top-32">
           <div className="bg-white dark:bg-slate-900 rounded-[2rem] p-6 sm:p-8 border border-gray-100 dark:border-slate-800 shadow-xl shadow-gray-200/20 dark:shadow-none">
             <h2 className="text-lg font-black text-gray-900 dark:text-white font-display mb-6">Bill Details</h2>

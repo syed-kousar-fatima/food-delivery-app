@@ -2,10 +2,6 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const WishlistContext = createContext();
 
-/**
- * WishlistProvider manages the state of favorite restaurants.
- * It persists the wishlist to localStorage so favorites aren't lost on refresh.
- */
 export const WishlistProvider = ({ children }) => {
   const [wishlist, setWishlist] = useState(() => {
     try {
@@ -25,10 +21,8 @@ export const WishlistProvider = ({ children }) => {
     setWishlist((prev) => {
       const exists = prev.find((i) => i.id === item.id);
       if (exists) {
-        // Remove from wishlist if it already exists
         return prev.filter((i) => i.id !== item.id);
       }
-      // Add to wishlist if it doesn't exist
       return [...prev, item];
     });
   };
@@ -41,11 +35,6 @@ export const WishlistProvider = ({ children }) => {
     </WishlistContext.Provider>
   );
 };
-
-/**
- * useWishlist Hook
- * It allows components to easily access the wishlist state and toggle function.
- */
 export const useWishlist = () => {
   const context = useContext(WishlistContext);
   if (context === undefined) {

@@ -3,17 +3,17 @@ import { FiSearch, FiStar, FiClock, FiFilter, FiPercent } from 'react-icons/fi';
 import RestaurantCard from '../components/restaurant/RestaurantCard';
 import SearchBar from '../components/common/SearchBar';
 import ResponsiveSidebarFilter from '../components/layout/ResponsiveSidebarFilter';
-import { useWishlist } from '../context/WishlistContext'; // Import wishlist context
+import { useWishlist } from '../context/WishlistContext'; 
 
 const allRestaurants = [
-  { id: 1, name: "Pizza Palace", cuisine: "Italian, Pizza", rating: 4.5, deliveryTime: "30-40", priceRange: "25", deliveryFee: "Free", image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500", offer: "50% OFF" },
-  { id: 2, name: "Burger Hub", cuisine: "Burgers, Fast Food", rating: 4.3, deliveryTime: "25-35", priceRange: "20", deliveryFee: "2.50", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500", offer: "Free Drink" },
-  { id: 3, name: "Sushi World", cuisine: "Japanese, Sushi", rating: 4.8, deliveryTime: "45-55", priceRange: "45", deliveryFee: "Free", image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500", offer: "Buy 1 Get 1" },
-  { id: 4, name: "Biryani House", cuisine: "Indian, Biryani", rating: 4.6, deliveryTime: "30-45", priceRange: "15", deliveryFee: "1.00", image: "https://images.unsplash.com/photo-1563379091339-03b21ef4a4f8?w=500", offer: "20% OFF" },
-  { id: 5, name: "Kebab Express", cuisine: "Middle Eastern", rating: 4.2, deliveryTime: "20-30", priceRange: "10", deliveryFee: "Free", image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500", offer: "Flat USD 5 Off" },
-  { id: 6, name: "The Dessert Shop", cuisine: "Desserts, Cakes", rating: 4.9, deliveryTime: "15-25", priceRange: "12", deliveryFee: "Free", image: "https://images.unsplash.com/photo-1624353335566-3d710502f780?w=500", offer: "Free Cupcake" },
-  { id: 7, name: "Wok & Roll", cuisine: "Chinese, Noodles", rating: 4.4, deliveryTime: "35-45", priceRange: "22", deliveryFee: "2.00", image: "https://images.unsplash.com/photo-1512058560366-cd2427ff5668?w=500", offer: "10% OFF" },
-  { id: 8, name: "Healthy Greens", cuisine: "Salads, Vegan", rating: 4.7, deliveryTime: "25-35", priceRange: "18", deliveryFee: "Free", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500", offer: "New User Deal" },
+  { id: 1, name: "Pizza Palace", cuisine: "Italian, Pizza", rating: 4.5, deliveryTime: "30-40", priceRange: "25", deliveryFee: "Free",  image: "https://i.pinimg.com/736x/6c/8c/48/6c8c48d5756c5c8ebc564bf8fd52ebcd.jpg", offer: "50% OFF" },
+  { id: 2, name: "Burger Hub", cuisine: "Burgers, Fast Food", rating: 4.3, deliveryTime: "25-35", priceRange: "20", deliveryFee: "2.50", image: "https://i.pinimg.com/736x/34/a7/15/34a71527531ef011e828773e6551c43a.jpg", offer: "Free Drink" },
+  { id: 3, name: "Sushi World", cuisine: "Japanese, Sushi", rating: 4.8, deliveryTime: "45-55", priceRange: "45", deliveryFee: "Free", image: "https://i.pinimg.com/736x/96/bb/01/96bb01785ca50fddc8e144d3cc38d81c.jpg", offer: "Buy 1 Get 1" },
+  { id: 4, name: "Biryani House", cuisine: "Indian, Biryani", rating: 4.6, deliveryTime: "30-45", priceRange: "15", deliveryFee: "1.00", image:"https://i.pinimg.com/736x/ba/9a/92/ba9a922f3fa847abe5aff1029c81e10c.jpg", offer: "20% OFF" },
+  { id: 5, name: "Kebab Express", cuisine: "Middle Eastern", rating: 4.2, deliveryTime: "20-30", priceRange: "10", deliveryFee: "Free", image:"https://i.pinimg.com/1200x/76/20/95/762095993a4207a598c95e67ef1dfbdb.jpg", offer: "Flat USD 5 Off" },
+  { id: 6, name: "The Dessert Shop", cuisine: "Desserts, Cakes", rating: 4.9, deliveryTime: "15-25", priceRange: "12", deliveryFee: "Free", image:  "https://i.pinimg.com/1200x/6f/68/c0/6f68c05c8eb83fd7c184979fa8593848.jpg", offer: "Free Cupcake" },
+  { id: 7, name: "Wok & Roll", cuisine: "Chinese, Noodles", rating: 4.4, deliveryTime: "35-45", priceRange: "22", deliveryFee: "2.00", image: "https://i.pinimg.com/736x/68/80/5d/68805d0e3724f7fbeb6f279e9831993c.jpg", offer: "10% OFF" },
+  { id: 8, name: "Healthy Greens", cuisine: "Salads, Vegan", rating: 4.7, deliveryTime: "25-35", priceRange: "18", deliveryFee: "Free", image: "https://i.pinimg.com/736x/3c/17/12/3c17120e54a001d9fe5679ee39923bd3.jpg", offer: "New User Deal" },
 ];
 
 const categories = ["All", "Pizza", "Burgers", "Indian", "Chinese", "Japanese", "Desserts", "Healthy"];
@@ -24,7 +24,7 @@ const RestaurantListing = () => {
   const [isFilterSidebarOpen, setIsFilterSidebarOpen] = useState(false);
   const [filteredRestaurants, setFilteredRestaurants] = useState(allRestaurants);
   
-  const { isInWishlist, toggleWishlist } = useWishlist(); // Use the hook
+  const { isInWishlist, toggleWishlist } = useWishlist(); 
 
   useEffect(() => {
     let result = allRestaurants;

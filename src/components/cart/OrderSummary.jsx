@@ -1,13 +1,7 @@
 import { useNavigate } from 'react-router-dom';
-
-/**
- * OrderSummary Component
- * Rectified: Uses ₹ (Indian Rupee), reduced font sizes, and integrated navigation.
- */
 const OrderSummary = ({ subtotal, deliveryFee = 40, taxes = 0 }) => {
   const navigate = useNavigate();
   
-  // Calculate taxes if not provided (5% GST)
   const calculatedTaxes = taxes || Math.round(subtotal * 0.05);
   const total = subtotal + deliveryFee + calculatedTaxes;
 

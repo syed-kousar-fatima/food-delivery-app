@@ -3,7 +3,6 @@ import { FiStar, FiPlus, FiMinus } from 'react-icons/fi';
 const FoodCard = ({ food, quantity = 0, onAdd, onRemove }) => {
   return (
     <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-4 border border-gray-100 dark:border-slate-800 hover:shadow-xl transition-all group">
-      {/* Food Image */}
       <div className="relative aspect-square mb-4 overflow-hidden rounded-[2rem]">
         <img 
           src={food.image} 
@@ -19,7 +18,6 @@ const FoodCard = ({ food, quantity = 0, onAdd, onRemove }) => {
         </div>
       </div>
 
-      {/* Info */}
       <div className="px-2">
         <h4 className="font-bold text-gray-900 dark:text-white mb-1 truncate">{food.name}</h4>
         <p className="text-xs text-gray-500 dark:text-slate-400 line-clamp-2 mb-4 h-8">

@@ -36,7 +36,6 @@ const FilterSection = ({ title, options, type = 'checkbox' }) => (
 const ResponsiveSidebarFilter = ({ isOpen, onClose }) => {
   return (
     <>
-      {/* Mobile Overlay - Only visible below 1024px */}
       <div 
         className={`fixed inset-0 bg-black/40 backdrop-blur-sm z-[110] lg:hidden transition-opacity duration-300 ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
@@ -44,7 +43,6 @@ const ResponsiveSidebarFilter = ({ isOpen, onClose }) => {
         onClick={onClose}
       />
 
-      {/* Sidebar Container */}
       <aside className={`
         /* Mobile & Tablet Styles (< 1024px) */
         fixed inset-y-0 left-0 w-80 bg-white dark:bg-slate-900 z-[120] shadow-2xl flex flex-col
@@ -56,10 +54,8 @@ const ResponsiveSidebarFilter = ({ isOpen, onClose }) => {
         lg:flex lg:w-64 xl:w-72 lg:shrink-0
       `}>
         
-        {/* Inner Wrapper for Sticky Effect on Desktop */}
         <div className="flex flex-col h-full bg-white dark:bg-slate-900 lg:rounded-[2.5rem] lg:border lg:border-gray-100 lg:dark:border-slate-800 lg:sticky lg:top-28 lg:h-[calc(100vh-140px)]">
           
-          {/* 1. HEADER */}
           <div className="p-6 pb-4 flex items-center justify-between border-b border-gray-50 dark:border-slate-800/50">
             <h3 className="text-2xl font-black text-gray-900 dark:text-white font-display">Filters</h3>
             <div className="flex items-center gap-4">
@@ -70,7 +66,6 @@ const ResponsiveSidebarFilter = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* 2. SCROLLABLE CONTENT */}
           <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
             <FilterSection 
               title="Cuisine" 
@@ -94,7 +89,6 @@ const ResponsiveSidebarFilter = ({ isOpen, onClose }) => {
             />
           </div>
 
-          {/* 3. MOBILE FOOTER */}
           <div className="p-6 bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 lg:hidden">
             <button 
               onClick={onClose}

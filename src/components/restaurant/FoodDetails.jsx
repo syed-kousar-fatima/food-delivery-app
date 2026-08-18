@@ -5,26 +5,15 @@ import Badge from '../ui/Badge';
 import { menuItems } from '../../data/mockData';
 import { useCart } from '../../context/CartContext';
 
-/**
- * FoodDetails Page Component
- * Formatted as a full-page layout (not a modal).
- * Features:
- * - Size-based dynamic pricing
- * - Indian Rupee (₹) currency
- * - Quantity controls
- * - Responsive split-screen design
- */
 const FoodDetails = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const { addToCart } = useCart();
   
-  // State management
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState('Medium');
   const [isFavorite, setIsFavorite] = useState(false);
 
-  // Find item from mockData
   const item = menuItems.find(m => String(m.id) === String(id)) || {
     name: "Margherita Pizza",
     price: 399,
@@ -32,15 +21,14 @@ const FoodDetails = () => {
     reviews: 320,
     isVeg: true,
     description: "Classic delight with 100% real mozzarella cheese, fresh tomatoes, and basil. Prepared fresh in our traditional wood-fired ovens with premium ingredients.",
-    image: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?w=1200"
+    image: "https://i.pinimg.com/1200x/f1/be/36/f1be366cc6cbf3f9cf29f5c25bb51ca4.jpg"
   };
 
-  // Pricing Logic based on Size
   const getSizeAdjustedPrice = () => {
     switch (selectedSize) {
       case 'Small': return item.price - 50;
       case 'Large': return item.price + 100;
-      default: return item.price; // Medium is base
+      default: return item.price; 
     }
   };
 
@@ -66,10 +54,9 @@ const FoodDetails = () => {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-950 animate-fade-in">
-      {/* --- PAGE CONTENT --- */}
+     
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen">
         
-        {/* --- LEFT SECTION: LARGE PRODUCT IMAGE --- */}
         <div className="relative w-full lg:w-3/5 h-[50vh] lg:h-screen lg:sticky lg:top-0">
           <img 
             src={item.image} 
@@ -77,7 +64,6 @@ const FoodDetails = () => {
             className="w-full h-full object-cover"
           />
           
-          {/* Floating Navigation Actions */}
           <div className="absolute top-6 left-6 right-6 flex justify-between items-center">
             <div className="flex gap-4">
               <button 
@@ -104,8 +90,6 @@ const FoodDetails = () => {
               <FiHeart size={24} fill={isFavorite ? "currentColor" : "none"} />
             </button>
           </div>
-
-          {/* Mobile Home Button (Only visible on smallest screens) */}
           <button 
             onClick={() => navigate('/')}
             className="sm:hidden absolute bottom-6 left-6 p-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl shadow-xl text-gray-900 dark:text-white border border-white/20"
@@ -114,11 +98,9 @@ const FoodDetails = () => {
           </button>
         </div>
 
-        {/* --- RIGHT SECTION: PRODUCT DETAILS --- */}
         <div className="w-full lg:w-2/5 p-6 sm:p-10 lg:p-16 flex flex-col justify-center bg-white dark:bg-slate-950">
           
           <div className="max-w-md mx-auto w-full space-y-10">
-            {/* 1. Brand & Title */}
             <div className="space-y-4">
               <div className="flex items-center gap-3">
                 <Badge type={item.isVeg ? 'veg' : 'nonveg'} label={item.isVeg ? 'Veg' : 'Non-Veg'} className="scale-110" />
@@ -138,7 +120,6 @@ const FoodDetails = () => {
               </div>
             </div>
 
-            {/* 2. Description */}
             <div className="space-y-2">
               <h3 className="text-xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Description</h3>
               <p className="text-gray-600 dark:text-slate-300 text-lg leading-relaxed font-medium">
@@ -146,7 +127,6 @@ const FoodDetails = () => {
               </p>
             </div>
 
-            {/* 3. Size Customization */}
             <div className="space-y-6">
               <div className="flex justify-between items-end">
                 <h3 className="text-xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-[0.3em]">
@@ -174,7 +154,6 @@ const FoodDetails = () => {
               </div>
             </div>
 
-            {/* 4. Quantity & Total */}
             <div className="space-y-6 pt-4">
               <h3 className="text-xs font-black text-gray-400 dark:text-slate-500 uppercase tracking-widest">Quantity</h3>
               <div className="flex items-center justify-between bg-gray-50 dark:bg-slate-900 rounded-[2.5rem] p-3 border border-gray-100 dark:border-slate-800 shadow-inner">
@@ -196,7 +175,6 @@ const FoodDetails = () => {
               </div>
             </div>
 
-            {/* 5. Add to Cart CTA */}
             <div className="pt-6">
               <button 
                 onClick={handleAddToCart}

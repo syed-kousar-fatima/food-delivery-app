@@ -1,11 +1,5 @@
 import { FiHome, FiSearch, FiShoppingBag, FiHeart, FiUser } from 'react-icons/fi';
 import { useLocation, useNavigate } from 'react-router-dom';
-
-/**
- * MobileBottomNav Component
- * Fixed at the bottom for Mobile (320px+) and Tablet (768px+).
- * Hidden on Desktop (1024px+).
- */
 const MobileBottomNav = ({ onCartClick, cartCount = 0 }) => {
   const location = useLocation();
   const navigate = useNavigate();

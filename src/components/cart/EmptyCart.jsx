@@ -14,7 +14,7 @@ const EmptyCart = ({ onClose }) => {
         onClick={onClose}
         className="bg-primary hover:bg-primary-hover text-white px-8 py-3 rounded-full font-bold transition-all"
       >
-        Start Shopping
+        Start Selecting the Dish
       </button>
     </div>
   );
