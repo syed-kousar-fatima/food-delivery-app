@@ -1,74 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cormorant+Garamond:wght@400;600;700&family=Manrope:wght@300;400;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  html {
-    -webkit-tap-highlight-color: transparent;
-    scroll-behavior: smooth;
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
-  
+
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    @apply font-sans text-gray-900 dark:text-slate-50 antialiased;
-  }
-
-  h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-body bg-royalCream text-royalDark dark:bg-royalDark dark:text-royalCream transition-colors duration-500;
   }
 }
 
-@layer components {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none; 
-    scrollbar-width: none; 
-  }
-
-  .glass-morphism {
-    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-lg border border-white/20 dark:border-slate-800/50;
-  }
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+.font-heading { 
+  font-family: 'Cormorant Garamond', serif; 
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.5s ease-out forwards;
-}
-
-
-input[type="checkbox"], input[type="radio"] {
-  @apply cursor-pointer transition-all duration-200;
-}
-
-input[type="checkbox"]:checked, input[type="radio"]:checked {
-  @apply bg-primary border-primary;
-}
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-pulse {
-  background: linear-gradient(90deg, 
-    rgba(229, 231, 235, 1) 25%, 
-    rgba(243, 244, 246, 1) 50%, 
-    rgba(229, 231, 235, 1) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite linear;
-}
-
-.dark .animate-pulse {
-  background: linear-gradient(90deg, 
-    rgba(30, 41, 59, 1) 25%, 
-    rgba(51, 65, 85, 1) 50%, 
-    rgba(30, 41, 59, 1) 75%
-  );
-  background-size: 200% 100%;
+.font-paragraph { 
+  font-family: 'Manrope', sans-serif; 
 }
